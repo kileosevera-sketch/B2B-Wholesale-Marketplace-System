@@ -59,7 +59,7 @@ function App() {
   const [toast, setToast] = useState('')
   const [openMenu, setOpenMenu] = useState('')
   const [unread, setUnread] = useState(3)
-  const [loggedOut, setLoggedOut] = useState(false)
+  const [loggedOut, setLoggedOut] = useState(true)
   const [settings, setSettings] = useState({ email: true, order: true, stock: false, compact: false })
   const isDashboard = location.pathname === '/'
 
@@ -67,6 +67,11 @@ function App() {
     document.documentElement.dataset.theme = theme
     try { window.localStorage.setItem('wholesale-hub-theme', theme) } catch { /* Storage may be disabled. */ }
   }, [theme])
+  useEffect(() => {
+    if (loggedOut && location.pathname !== '/login') {
+      navigate('/login', { replace: true })
+    }
+  }, [loggedOut, location.pathname, navigate])
   useEffect(() => {
     setMobileNavOpen(false)
     setOpenMenu('')
@@ -189,7 +194,7 @@ function App() {
       </main>
     </div>
 
-    {modal && <Modal modal={modal} onClose={() => setModal(null)} onSubmit={addRecord} onLogout={() => { setModal(null); setLoggedOut(true) }} />}
+    {modal && <Modal modal={modal} onClose={() => setModal(null)} onSubmit={addRecord} onLogout={() => { setModal(null); setLoggedOut(true); navigate('/login', { replace: true }) }} />}
     {toast && <div className="toast" role="status"><span className="toast-check"><Check size={15} /></span>{toast}<button aria-label="Dismiss notification" onClick={() => setToast('')}><X size={15} /></button></div>}
   </div>
 }
