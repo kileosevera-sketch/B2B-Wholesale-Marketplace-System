@@ -893,3 +893,32 @@ body{font-size:14.5px}
   .login-panel{padding:26px 18px 22px}
   .login-demo-creds{grid-template-columns:1fr}
 }
+
+/* === Sidebar Viewport Fit & Full Logout/Profile Visibility Fix === */
+.sidebar{height:100vh;padding:14px 14px 12px}
+.sidebar-head{flex-shrink:0;margin-bottom:12px}
+.sidebar .workspace-switch{flex-shrink:0;height:46px;padding:6px 9px;margin-bottom:12px}
+.sidebar .nav-caption{flex-shrink:0;padding:0 10px 5px}
+.sidebar-nav{flex:1 1 auto;min-height:0;overflow-y:auto;gap:2px;align-content:start;scrollbar-width:thin;scrollbar-color:rgba(108,22,190,.35) transparent}
+.sidebar .nav-item{height:36px}
+.sidebar-bottom{flex-shrink:0;margin-top:8px;padding-top:6px}
+.sidebar-footer-controls{padding:7px;gap:6px}
+.sidebar-utility-row{gap:6px}
+.sidebar-utility-row .sidebar-menu{min-width:0;display:flex}
+.sidebar-utility-row .icon-button{width:100%;height:31px}
+.sidebar-profile-trigger{padding:5px 8px}
+.sidebar-profile-trigger .profile-avatar{width:30px;height:30px}
+.sidebar-bottom .sidebar-orbit-decor{left:-14px;right:-14px;bottom:-12px}
+.sidebar-collapsed .sidebar-orbit-decor{left:-10px;right:-10px;bottom:-12px}
+@media(max-width:800px){
+  .sidebar-collapsed .sidebar{padding:14px 14px 12px}
+  .sidebar-collapsed .sidebar-orbit-decor{left:-14px;right:-14px;bottom:-12px}
+}
+/* === Keep KPI values & labels crisp on one line on laptop widths === */
+.dashboard-page .stat-card.stat-card-v2{gap:9px;padding:13px 11px 12px;min-height:104px}
+.dashboard-page .stat-card-v2 .stat-value{font-size:clamp(16px,1.32vw,22px);white-space:nowrap}
+.dashboard-page .stat-card-v2 .stat-label{font-size:clamp(10.5px,.88vw,12px)}
+@media(max-width:1440px) and (min-width:1181px){
+  .stat-icon-v2{width:35px;height:35px}
+  .stat-icon-v2 svg{width:17px;height:17px}
+}
